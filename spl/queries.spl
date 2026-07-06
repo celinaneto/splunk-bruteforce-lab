@@ -1,0 +1,20 @@
+# 1. Ver logs
+index=* source="attacks.log"
+
+# 2. Filtrar falhas
+index=* source="attacks.log" "failed login"
+
+# 3. Extrair IP
+index=* source="attacks.log"
+| rex "from (?<src_ip>\d+\.\d+\.\d+\.\d+)"
+
+# 4. Contar por IP
+index=* source="attacks.log"
+| rex "from (?<src_ip>\d+\.\d+\.\d+\.\d+)"
+| stats count by src_ip
+
+# 5. Detectar brute force
+index=* source="attacks.log"
+| rex "from (?<src_ip>\d+\.\d+\.\d+\.\d+)"
+| stats count by src_ip
+| where count >= 3

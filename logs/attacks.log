@@ -1,0 +1,6 @@
+failed login from 192.168.1.10 user=root
+failed login from 192.168.1.10 user=root
+failed login from 192.168.1.10 user=root
+success login from 192.168.1.10 user=root
+failed login from 10.0.0.5 user=admin
+failed login from 10.0.0.5 user=admin
